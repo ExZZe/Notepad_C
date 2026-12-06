@@ -1,3 +1,5 @@
+using System.Drawing.Printing;
+
 namespace Notepad
 {
     public partial class Notepad_C : Form
@@ -100,6 +102,39 @@ namespace Notepad
         private void новоеОкноToolStripMenuItem_Click(object sender, EventArgs e)
         {
             new Notepad_C().Show();
+        }
+
+        private void печатьToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PrintDocument printDocument = new PrintDocument();
+            printDocument.PrintPage += PrintPageHandler;
+
+            PrintDialog printDialog = new PrintDialog();
+            printDialog.Document = printDocument;
+
+            if (printDialog.ShowDialog() == DialogResult.OK)
+                printDialog.Document.Print();
+        }
+
+        void PrintPageHandler(object sender, PrintPageEventArgs e)
+        {
+            e.Graphics.DrawString(richTextBox1.Text, richTextBox1.Font, Brushes.Black, e.MarginBounds);
+        }
+
+        private void увеличитьToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            richTextBox1.ZoomFactor += 0.25f;
+        }
+
+        private void уменьшитьToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (richTextBox1.ZoomFactor > 0.5f)
+                richTextBox1.ZoomFactor -= 0.25f;
+        }
+
+        private void восстановитьМасштабToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            richTextBox1.ZoomFactor = 1f;
         }
     }
 
